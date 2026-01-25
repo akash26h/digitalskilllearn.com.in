@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Advance and Digital Skills to Improve Yourself</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #007BFF, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .bio {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            color: #555;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .option {
+            background-color: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .option h3 {
+            margin-top: 0;
+            color: #007BFF;
+            font-size: 1.5em;
+        }
+        .option ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        .option li {
+            margin: 8px 0;
+            color: #666;
+        }
+        .option button {
+            background-color: #28A745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        .option button:hover {
+            background-color: #218838;
+        }
+        .auth {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .auth.show {
+            display: flex;
+        }
+        .auth-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 450px;
+            max-width: 90%;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .auth-form h2 {
+            text-align: center;
+            color: #007BFF;
+            margin-bottom: 20px;
+        }
+        .auth-form input, .auth-form select, .auth-form button {
+            width: 100%;
+            margin: 12px 0;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+        .auth-form input:focus, .auth-form select:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+        .auth-form button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .auth-form button:hover {
+            background-color: #0056b3;
+        }
+        .auth-form p {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .auth-form a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        .auth-form a:hover {
+            text-decoration: underline;
+        }
+        .dashboard {
+            display: none;
+        }
+        .dashboard.show {
+            display: block;
+        }
+        .payment {
+            display: none;
+        }
+        .payment.show {
+            display: block;
+        }
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .payment-options button {
+            flex: 1;
+            padding: 12px;
+            background-color: #28A745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+        .payment-options button:hover {
+            background-color: #218838;
+        }
+        .content {
+            display: none;
+        }
+        .content.show {
+            display: block;
+        }
+        .content h3 {
+            color: #007BFF;
+            margin-bottom: 20px;
+        }
+        .content ul {
+            list-style: none;
+            padding: 0;
+        }
+        .content li {
+            margin: 15px 0;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #28A745;
+        }
+        .content a {
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .content a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Learning Advance and Digital Skills to Improve Yourself</h1>
+    </header>
+    <div class="container">
+        <div class="bio">
+            <p>From Beginner to Advance: Enhance your skills in various digital domains.</p>
+        </div>
+        <div class="options">
+            <div class="option">
+                <h3>Computer Languages</h3>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Java</li>
+                    <li>Python</li>
+                    <li>C#</li>
+                    <li>C++</li>
+                    <li>Flutter</li>
+                </ul>
+                <button onclick="selectSkill('Computer Languages')">Select</button>
+            </div>
+            <div class="option">
+                <h3>Graphics Designing</h3>
+                <ul>
+                    <li>Canva</li>
+                    <li>Inkscape</li>
+                    <li>Adobe Express</li>
+                </ul>
+                <button onclick="selectSkill('Graphics Designing')">Select</button>
+            </div>
+            <div class="option">
+                <h3>Video Editing</h3>
+                <ul>
+                    <li>Clipchamp</li>
+                    <li>Capcut</li>
+                    <li>Filmora</li>
+                    <li>VN</li>
+                    <li>Adobe Edits</li>
+                </ul>
+                <button onclick="selectSkill('Video Editing')">Select</button>
+            </div>
+            <div class="option">
+                <h3>Photo Editing</h3>
+                <ul>
+                    <li>Photoshop</li>
+                    <li>Canva</li>
+                    <li>Picsart</li>
+                    <li>Lightroom</li>
+                </ul>
+                <button onclick="selectSkill('Photo Editing')">Select</button>
+            </div>
+            <div class="option">
+                <h3>Digital Marketing</h3>
+                <ul>
+                    <li>SEO</li>
+                    <li>Social Media Marketing</li>
+                    <li>Content Creation</li>
+                </ul>
+                <button onclick="selectSkill('Digital Marketing')">Select</button>
+            </div>
+            <div class="option">
+                <h3>Stock Marketing</h3>
+                <ul>
+                    <li>Basics of Stocks</li>
+                    <li>Trading Strategies</li>
+                    <li>Analysis Tools</li>
+                </ul>
+                <button onclick="selectSkill('Stock Marketing')">Select</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth" class="auth">
+        <div class="auth-form">
+            <h2 id="auth-title">Sign Up</h2>
+            <form id="auth-form">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+                <input type="tel" id="whatsapp" placeholder="WhatsApp Number" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <select id="skill" required>
+                    <option value="">Select Skill</option>
+                    <option value="Computer Languages">Computer Languages</option>
+                    <option value="Graphics Designing">Graphics Designing</option>
+                    <option value="Video Editing">Video Editing</option>
+                    <option value="Photo Editing">Photo Editing</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                    <option value="Stock Marketing">Stock Marketing</option>
+                </select>
+                <input type="text" id="education" placeholder="Past Education" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Submit</button>
+            </form>
+            <p><a href="#" onclick="toggleAuth()">Already have an account? Login</a></p>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment" class="payment">
+        <div class="auth-form">
+            <h2>Payment</h2>
+            <p id="payment-status">This course is currently <span id="course-type">free</span>.</p>
+            <div id="payment-options" class="payment-options">
+                <button onclick="processPayment('UPI')">UPI</button>
+                <button onclick="processPayment('Net Banking')">Net Banking</button>
+                <button onclick="processPayment('Debit Card')">Debit Card</button>
+                <button onclick="processPayment('Credit Card')">Credit Card</button>
+                <button onclick="processPayment('Barcode')">Barcode</button>
+            </div>
+            <button onclick="skipPayment()">Skip (if free)</button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard container">
+        <h2>Welcome, <span id="user-name"></span>!</h2>
+        <p>You selected: <span id="selected-skill"></span></p>
+        <div class="content">
+            <h3>Course Materials</h3>
+            <ul>
+                <li><a href="#">Class Videos</a></li>
+                <li><a href="#">Live Classes</a></li>
+                <li><a href="#">Recorded Classes</a></li>
+                <li><a href="#">PDFs</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let selectedSkill = '';
+        let isLoggedIn = false;
+        let user = {};
+
+        function selectSkill(skill) {
+            selectedSkill = skill;
+            document.getElementById('auth').classList.add('show');
+        }
+
+        function toggleAuth() {
+            const title = document.getElementById('auth-title');
+            const form = document.getElementById('auth-form');
+            if (title.textContent === 'Sign Up') {
+                title.textContent = 'Login';
+                form.innerHTML = `
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                `;
+            } else {
+                title.textContent = 'Sign Up';
+                form.innerHTML = `
+                    <input type="text" id="name" placeholder="Name" required>
+                    <input type="tel" id="phone" placeholder="Phone Number" required>
+                    <input type="tel" id="whatsapp" placeholder="WhatsApp Number" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <select id="skill" required>
+                        <option value="">Select Skill</option>
+                        <option value="Computer Languages">Computer Languages</option>
+                        <option value="Graphics Designing">Graphics Designing</option>
+                        <option value="Video Editing">Video Editing</option>
+                        <option value="Photo Editing">Photo Editing</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                        <option value="Stock Marketing">Stock Marketing</option>
+                    </select>
+                    <input type="text" id="education" placeholder="Past Education" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Submit</button>
+                `;
+            }
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (document.getElementById('auth-title').textContent === 'Sign Up') {
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const whatsapp = document.getElementById('whatsapp').value;
+                const skill = document.getElementById('skill').value;
+                const education = document.getElementById('education').value;
+                user = { name, phone, whatsapp, email, skill, education, password };
+                localStorage.setItem('user', JSON.stringify(user));
+                isLoggedIn = true;
+                document.getElementById('auth').classList.remove('show');
+                showPayment();
+            } else {
+                const storedUser = JSON.parse(localStorage.getItem('user'));
+                if (storedUser && storedUser.email === email && storedUser.password === password) {
+                    user = storedUser;
+                    isLoggedIn = true;
+                    document.getElementById('auth').classList.remove('show');
+                    showDashboard();
+                } else {
+                    alert('Invalid credentials');
+                }
+            }
+        });
+
+        function showPayment() {
+            // Simulate admin decision: change 'free' to 'paid' as needed
+            const isPaid = false; // Set to true for paid
+            document.getElementById('course-type').textContent = isPaid ? 'paid' : 'free';
+            if (isPaid) {
+                document.getElementById('payment-options').style.display = 'flex';
+            } else {
+                document.getElementById('payment-options').style.display = 'none';
+            }
+            document.getElementById('payment').classList.add('show');
+        }
+
+        function processPayment(method) {
+            alert(`Payment processed via ${method}`);
+            document.getElementById('payment').classList.remove('show');
+            showDashboard();
+        }
+
+        function skipPayment() {
+            document.getElementById('payment').classList.remove('show');
+            showDashboard();
+        }
+
+        function showDashboard() {
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('selected-skill').textContent = user.skill;
+            document.getElementById('dashboard').classList.add('show');
+            document.querySelector('.content').classList.add('show');
+        }
+    </script>
+</body>
+</html>
