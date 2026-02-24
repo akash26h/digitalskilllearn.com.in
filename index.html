@@ -3,60 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdvanceSkills | Full Interactive Platform</title>
+<title>Learning Advance and Digital Skills to Improve Yourself</title>
 
 <style>
-body{margin:0;font-family:Arial;background:#0a0a0b;color:#fff}
-button{cursor:pointer}
-#main-dashboard{display:none;height:100vh}
-.sidebar{width:260px;background:#111;padding:20px;float:left;height:100vh}
-.side-item{padding:10px;color:#aaa;margin-bottom:8px;cursor:pointer}
-.side-item:hover,.active{background:#1c1c21;color:#8a4fff}
-.dash-body{margin-left:260px;padding:30px;height:100vh;overflow:auto}
-.folder-view{display:none}
-.folder-view.active{display:block}
-.card{background:#1c1c21;padding:15px;border-radius:10px;margin-bottom:10px}
-#owner-panel{display:none;background:#1c1c21;padding:15px;border-radius:10px;margin-bottom:20px}
-input,select{width:100%;padding:8px;margin:6px 0;background:#111;color:#fff;border:1px solid #333}
+/* ===== YOUR ORIGINAL CSS ===== */
+body {font-family:'Segoe UI';margin:0;background:#d5d8dc}
+header {background:linear-gradient(135deg,#007BFF,#0056b3);color:white;text-align:center;padding:40px 20px}
+.container {max-width:1200px;margin:auto;padding:20px}
+.dashboard{display:none}
+.dashboard.show{display:block}
+.content{display:none}
+.content.show{display:block}
+button{padding:10px 15px;border:none;background:#28A745;color:white;border-radius:6px;cursor:pointer}
+button:hover{background:#218838}
+input,select{padding:8px;width:100%;margin:8px 0}
+.content li{margin:10px 0;background:#f8f9fa;padding:10px;border-left:5px solid #28A745}
+#owner-panel{display:none;background:#fff3cd;padding:15px;margin-top:20px;border-radius:8px}
 </style>
 </head>
 
 <body>
 
-<div id="page-home">
-<h1 style="text-align:center;margin-top:50px">AdvanceSkills Platform</h1>
-<div style="text-align:center;margin-top:30px">
-<input type="text" id="login-name" placeholder="Your Name"><br>
-<input type="text" id="login-skill" placeholder="Your Course Name"><br>
-<input type="email" id="login-email" placeholder="Email"><br>
-<input type="password" id="login-pass" placeholder="Password"><br>
+<header>
+<h1>Learning Advance and Digital Skills to Improve Yourself</h1>
+</header>
+
+<div class="container">
+
+<!-- LOGIN BOX -->
+<div id="loginBox">
+<h3>Login</h3>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<select id="skill">
+<option value="Computer Languages">Computer Languages</option>
+<option value="Graphics Designing">Graphics Designing</option>
+<option value="Video Editing">Video Editing</option>
+<option value="Photo Editing">Photo Editing</option>
+<option value="Digital Marketing">Digital Marketing</option>
+<option value="Stock Marketing">Stock Marketing</option>
+</select>
 <button onclick="login()">Login</button>
 </div>
-</div>
 
-<div id="main-dashboard">
-<div class="sidebar">
-<h2 style="color:#8a4fff">AdvanceSkills</h2>
-<div class="side-item active" onclick="switchTab(this,'tab-courses')">My Course</div>
-<div class="side-item" onclick="switchTab(this,'tab-recorded')">Recorded</div>
-<div class="side-item" onclick="switchTab(this,'tab-pdf')">PDF</div>
-<div style="margin-top:40px" class="side-item" onclick="location.reload()">Logout</div>
-</div>
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard">
+<h2>Welcome, <span id="user-name"></span></h2>
+<p>You selected: <span id="selected-skill"></span></p>
 
-<div class="dash-body">
+<div class="content">
 
-<h2>Welcome, <span id="display-name"></span></h2>
-<p>Course: <span id="course-name"></span></p>
-
-<!-- OWNER PANEL -->
+<!-- OWNER UPLOAD PANEL -->
 <div id="owner-panel">
 <h3>Owner Upload Panel</h3>
 
 <select id="upload-course">
-<option>Computer Languages</option>
-<option>Graphics Designing</option>
-<option>Video Editing</option>
-<option>Photo Editing</option>
+<option value="Computer Languages">Computer Languages</option>
+<option value="Graphics Designing">Graphics Designing</option>
+<option value="Video Editing">Video Editing</option>
+<option value="Photo Editing">Photo Editing</option>
+<option value="Digital Marketing">Digital Marketing</option>
+<option value="Stock Marketing">Stock Marketing</option>
 </select>
 
 <input type="file" id="file-input">
@@ -64,63 +71,59 @@ input,select{width:100%;padding:8px;margin:6px 0;background:#111;color:#fff;bord
 <button onclick="uploadMaterial()">Upload</button>
 </div>
 
-<div id="tab-courses" class="folder-view active">
 <h3>Course Materials</h3>
-<div id="materials-list"></div>
-</div>
-
-<div id="tab-recorded" class="folder-view">
-<h3>Recorded Classes</h3>
-<div id="recorded-list"></div>
-</div>
-
-<div id="tab-pdf" class="folder-view">
-<h3>PDF Resources</h3>
-<div id="pdf-list"></div>
-</div>
+<ul id="materials-list"></ul>
 
 </div>
+</div>
+
 </div>
 
 <script>
 
-const OWNER_EMAIL="admin@digitalskill.com";
-const OWNER_PASS="12345";
+/* ===== OWNER LOGIN INFO ===== */
+const OWNER_EMAIL = "admin@digitalskill.com";
+const OWNER_PASSWORD = "12345";
 
-let user={};
-let isOwner=false;
-let materials=JSON.parse(localStorage.getItem("materials"))||{};
+let user = {};
+let isOwner = false;
+let materials = JSON.parse(localStorage.getItem("materials")) || {};
 
+/* ===== LOGIN ===== */
 function login(){
-let name=document.getElementById("login-name").value;
-let skill=document.getElementById("login-skill").value;
-let email=document.getElementById("login-email").value;
-let pass=document.getElementById("login-pass").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+let skill=document.getElementById("skill").value;
 
-if(email===OWNER_EMAIL && pass===OWNER_PASS){
+if(email===OWNER_EMAIL && password===OWNER_PASSWORD){
 isOwner=true;
+user={name:"Owner",skill:skill};
 document.getElementById("owner-panel").style.display="block";
 }
+else{
+user={name:email,skill:skill};
+}
 
-user={name:name,skill:skill};
+document.getElementById("user-name").innerText=user.name;
+document.getElementById("selected-skill").innerText=user.skill;
 
-document.getElementById("display-name").innerText=name;
-document.getElementById("course-name").innerText=skill;
-
-document.getElementById("page-home").style.display="none";
-document.getElementById("main-dashboard").style.display="block";
+document.getElementById("loginBox").style.display="none";
+document.getElementById("dashboard").classList.add("show");
+document.querySelector(".content").classList.add("show");
 
 displayMaterials();
 }
 
+/* ===== UPLOAD FUNCTION ===== */
 function uploadMaterial(){
 let course=document.getElementById("upload-course").value;
-let file=document.getElementById("file-input").files[0];
-let link=document.getElementById("link-input").value;
+let fileInput=document.getElementById("file-input");
+let linkInput=document.getElementById("link-input").value;
 
 if(!materials[course]) materials[course]=[];
 
-if(file){
+if(fileInput.files.length>0){
+let file=fileInput.files[0];
 let reader=new FileReader();
 reader.onload=function(e){
 materials[course].push({
@@ -129,17 +132,19 @@ type:file.type,
 data:e.target.result
 });
 localStorage.setItem("materials",JSON.stringify(materials));
+alert("Uploaded Successfully");
 displayMaterials();
 };
 reader.readAsDataURL(file);
 }
-else if(link){
+else if(linkInput){
 materials[course].push({
-name:link,
+name:linkInput,
 type:"link",
-data:link
+data:linkInput
 });
 localStorage.setItem("materials",JSON.stringify(materials));
+alert("Link Added");
 displayMaterials();
 }
 else{
@@ -147,49 +152,34 @@ alert("Select file or enter link");
 }
 }
 
+/* ===== DISPLAY MATERIALS ===== */
 function displayMaterials(){
-let course=user.skill;
 let list=document.getElementById("materials-list");
-let rec=document.getElementById("recorded-list");
-let pdf=document.getElementById("pdf-list");
-
 list.innerHTML="";
-rec.innerHTML="";
-pdf.innerHTML="";
 
+let course=user.skill;
 if(!materials[course]) return;
 
 materials[course].forEach(item=>{
-let div=document.createElement("div");
-div.className="card";
+let li=document.createElement("li");
 
 if(item.type==="link"){
-div.innerHTML=`<a href="${item.data}" target="_blank">${item.name}</a>`;
-list.appendChild(div);
-}
-else if(item.type.includes("video")){
-div.innerHTML=`<video width="300" controls src="${item.data}"></video><p>${item.name}</p>`;
-rec.appendChild(div);
+li.innerHTML=`<a href="${item.data}" target="_blank">${item.name}</a>`;
 }
 else if(item.type.includes("image")){
-div.innerHTML=`<img src="${item.data}" width="200"><p>${item.name}</p>`;
-list.appendChild(div);
+li.innerHTML=`<img src="${item.data}" width="200"><br>${item.name}`;
+}
+else if(item.type.includes("video")){
+li.innerHTML=`<video width="300" controls><source src="${item.data}"></video><br>${item.name}`;
 }
 else{
-div.innerHTML=`<a href="${item.data}" download="${item.name}">${item.name}</a>`;
-pdf.appendChild(div);
+li.innerHTML=`<a href="${item.data}" download="${item.name}">${item.name}</a>`;
 }
+
+list.appendChild(li);
 });
 }
 
-function switchTab(el,id){
-document.querySelectorAll(".side-item").forEach(i=>i.classList.remove("active"));
-el.classList.add("active");
-document.querySelectorAll(".folder-view").forEach(v=>v.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-}
-
 </script>
-
 </body>
 </html>
