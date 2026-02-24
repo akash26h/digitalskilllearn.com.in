@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Advance and Digital Skills to Improve Yourself</title>
+
+<style>
+/* ===== YOUR ORIGINAL CSS ===== */
+body {font-family:'Segoe UI';margin:0;background:#d5d8dc}
+header {background:linear-gradient(135deg,#007BFF,#0056b3);color:white;text-align:center;padding:40px 20px}
+.container {max-width:1200px;margin:auto;padding:20px}
+.dashboard{display:none}
+.dashboard.show{display:block}
+.content{display:none}
+.content.show{display:block}
+button{padding:10px 15px;border:none;background:#28A745;color:white;border-radius:6px;cursor:pointer}
+button:hover{background:#218838}
+input,select{padding:8px;width:100%;margin:8px 0}
+.content li{margin:10px 0;background:#f8f9fa;padding:10px;border-left:5px solid #28A745}
+#owner-panel{display:none;background:#fff3cd;padding:15px;margin-top:20px;border-radius:8px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Learning Advance and Digital Skills to Improve Yourself</h1>
+</header>
+
+<div class="container">
+
+<!-- LOGIN BOX -->
+<div id="loginBox">
+<h3>Login</h3>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<select id="skill">
+<option value="Computer Languages">Computer Languages</option>
+<option value="Graphics Designing">Graphics Designing</option>
+<option value="Video Editing">Video Editing</option>
+<option value="Photo Editing">Photo Editing</option>
+<option value="Digital Marketing">Digital Marketing</option>
+<option value="Stock Marketing">Stock Marketing</option>
+</select>
+<button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard">
+<h2>Welcome, <span id="user-name"></span></h2>
+<p>You selected: <span id="selected-skill"></span></p>
+
+<div class="content">
+
+<!-- OWNER UPLOAD PANEL -->
+<div id="owner-panel">
+<h3>Owner Upload Panel</h3>
+
+<select id="upload-course">
+<option value="Computer Languages">Computer Languages</option>
+<option value="Graphics Designing">Graphics Designing</option>
+<option value="Video Editing">Video Editing</option>
+<option value="Photo Editing">Photo Editing</option>
+<option value="Digital Marketing">Digital Marketing</option>
+<option value="Stock Marketing">Stock Marketing</option>
+</select>
+
+<input type="file" id="file-input">
+<input type="text" id="link-input" placeholder="Paste YouTube or Website Link">
+<button onclick="uploadMaterial()">Upload</button>
+</div>
+
+<h3>Course Materials</h3>
+<ul id="materials-list"></ul>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+/* ===== OWNER LOGIN INFO ===== */
+const OWNER_EMAIL = "admin@digitalskill.com";
+const OWNER_PASSWORD = "12345";
+
+let user = {};
+let isOwner = false;
+let materials = JSON.parse(localStorage.getItem("materials")) || {};
+
+/* ===== LOGIN ===== */
+function login(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+let skill=document.getElementById("skill").value;
+
+if(email===OWNER_EMAIL && password===OWNER_PASSWORD){
+isOwner=true;
+user={name:"Owner",skill:skill};
+document.getElementById("owner-panel").style.display="block";
+}
+else{
+user={name:email,skill:skill};
+}
+
+document.getElementById("user-name").innerText=user.name;
+document.getElementById("selected-skill").innerText=user.skill;
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("dashboard").classList.add("show");
+document.querySelector(".content").classList.add("show");
+
+displayMaterials();
+}
+
+/* ===== UPLOAD FUNCTION ===== */
+function uploadMaterial(){
+let course=document.getElementById("upload-course").value;
+let fileInput=document.getElementById("file-input");
+let linkInput=document.getElementById("link-input").value;
+
+if(!materials[course]) materials[course]=[];
+
+if(fileInput.files.length>0){
+let file=fileInput.files[0];
+let reader=new FileReader();
+reader.onload=function(e){
+materials[course].push({
+name:file.name,
+type:file.type,
+data:e.target.result
+});
+localStorage.setItem("materials",JSON.stringify(materials));
+alert("Uploaded Successfully");
+displayMaterials();
+};
+reader.readAsDataURL(file);
+}
+else if(linkInput){
+materials[course].push({
+name:linkInput,
+type:"link",
+data:linkInput
+});
+localStorage.setItem("materials",JSON.stringify(materials));
+alert("Link Added");
+displayMaterials();
+}
+else{
+alert("Select file or enter link");
+}
+}
+
+/* ===== DISPLAY MATERIALS ===== */
+function displayMaterials(){
+let list=document.getElementById("materials-list");
+list.innerHTML="";
+
+let course=user.skill;
+if(!materials[course]) return;
+
+materials[course].forEach(item=>{
+let li=document.createElement("li");
+
+if(item.type==="link"){
+li.innerHTML=`<a href="${item.data}" target="_blank">${item.name}</a>`;
+}
+else if(item.type.includes("image")){
+li.innerHTML=`<img src="${item.data}" width="200"><br>${item.name}`;
+}
+else if(item.type.includes("video")){
+li.innerHTML=`<video width="300" controls><source src="${item.data}"></video><br>${item.name}`;
+}
+else{
+li.innerHTML=`<a href="${item.data}" download="${item.name}">${item.name}</a>`;
+}
+
+list.appendChild(li);
+});
+}
+
+</script>
+
+</body>
+</html>
